@@ -14,6 +14,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.tier1234.elemental_weaponry.init.ModCreativeTab;
+import net.tier1234.elemental_weaponry.init.ModEffects;
 import net.tier1234.elemental_weaponry.init.ModItems;
 import org.slf4j.Logger;
 
@@ -28,6 +29,7 @@ public class ElementalWeaponry {
 
         ModItems.register(modEventBus);
         ModCreativeTab.register(modEventBus);
+        ModEffects.register(modEventBus);
 
 
 
