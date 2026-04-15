@@ -3,6 +3,7 @@ package net.tier1234.elemental_weaponry.init;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.CreativeModeTab;
+import net.minecraft.world.item.ItemStack;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.tier1234.elemental_weaponry.ElementalWeaponry;
@@ -17,7 +18,12 @@ public class ModCreativeTab {
             "elemental_weaponry",
             ()-> CreativeModeTab.builder(CreativeModeTab.Row.TOP,1)
                     .title(Component.translatable("itemGroup.elemental_weaponry.main"))
+                    .icon(()-> new ItemStack(ModItems.FIRE_CHESTPLATE.get()))
                     .displayItems((parameter, output)-> {
+                        output.accept(ModItems.FIRE_HELMET);
+                        output.accept(ModItems.FIRE_CHESTPLATE);
+                        output.accept(ModItems.FIRE_LEGGINGS);
+                        output.accept(ModItems.FIRE_BOOTS);
 
                     })
                     .build());

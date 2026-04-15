@@ -1,5 +1,18 @@
 {
-  "itemGroup.elemental_weaponry": "Example Mod Tab",
-  "block.elemental_weaponry.example_block": "Example Block",
-  "item.elemental_weaponry.example_item": "Example Item"
+  "itemGroup.elemental_weaponry.main": "Elemental Weaponry",
+  "item.elemental_weaponry.fire_helmet": "Fire Helmet",
+  "item.elemental_weaponry.fire_chestplate": "Fire Chestplate",
+  "item.elemental_weaponry.fire_leggings": "Fire Leggings",
+  "item.elemental_weaponry.fire_boots": "Fire Boots",
+
+
+
+  "message.elementalweaponry.special_ability_on": "Special Ability ON",
+  "message.elementalweaponry.special_ability_off": "Special Ability OFF",
+
+
+
+
+  "key.elemental_weaponry.special_ability": "Special Ability",
+  "key.categories.elemental_weaponry": "Elemental Weaponry"
 }

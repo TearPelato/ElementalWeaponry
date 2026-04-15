@@ -13,9 +13,7 @@ import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
-import net.tier1234.elemental_weaponry.init.ModCreativeTab;
-import net.tier1234.elemental_weaponry.init.ModEffects;
-import net.tier1234.elemental_weaponry.init.ModItems;
+import net.tier1234.elemental_weaponry.init.*;
 import org.slf4j.Logger;
 
 // The value here should match an entry in the META-INF/neoforge.mods.toml file
@@ -30,6 +28,9 @@ public class ElementalWeaponry {
         ModItems.register(modEventBus);
         ModCreativeTab.register(modEventBus);
         ModEffects.register(modEventBus);
+        ModArmorMaterial.register(modEventBus);
+        ModAttachments.register(modEventBus);
+        ModKeybinds.register();
 
 
 
