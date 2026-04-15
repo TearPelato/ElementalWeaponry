@@ -19,6 +19,7 @@ import net.neoforged.neoforge.event.tick.PlayerTickEvent;
 import net.tier1234.elemental_weaponry.ElementalWeaponry;
 import net.tier1234.elemental_weaponry.effect.data.FireMasterData;
 import net.tier1234.elemental_weaponry.init.ModAttachments;
+import net.tier1234.elemental_weaponry.init.ModEffects;
 import net.tier1234.elemental_weaponry.item.custom.FireArmorItem;
 
 import java.util.List;
@@ -35,8 +36,6 @@ public class ArmorEffectEvents {
     public static void onPlayerTick(PlayerTickEvent.Post event) {
         Player player = event.getEntity();
         Level  level  = player.level();
-
-        // Server only, every 10 ticks (~0.5 s) to keep performance light
         if (level.isClientSide() || player.tickCount % 10 != 0) return;
 
         if (FireArmorItem.hasAnyPiece(player)) {
@@ -64,8 +63,14 @@ public class ArmorEffectEvents {
         if (data.isLavaWalkEnabled()) {
             applyLavaWalk(player, level);
         }
-
-        pacifyFireMobs(player, level);
+        player.addEffect(new MobEffectInstance(
+                ModEffects.FIRE_MASTER,
+                30,
+                0,
+                false,
+                false,
+                true
+        ));
     }
 
     private static void applyLavaWalk(Player player, Level level) {
