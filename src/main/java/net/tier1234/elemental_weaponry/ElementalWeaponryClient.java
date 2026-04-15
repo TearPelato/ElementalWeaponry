@@ -18,5 +18,8 @@ public class ElementalWeaponryClient {
     @SubscribeEvent
     public static void registerKeybind(RegisterKeyMappingsEvent event) {
         event.register(ModKeybinds.PRESS_X.get());
+        event.register(ModKeybinds.PRESS_G.get());
+        event.register(ModKeybinds.PRESS_H.get());
+        event.register(ModKeybinds.PRESS_J.get());
     }
 }

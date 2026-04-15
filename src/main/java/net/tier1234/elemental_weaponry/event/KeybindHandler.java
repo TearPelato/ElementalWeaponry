@@ -10,6 +10,7 @@ import net.tier1234.elemental_weaponry.ElementalWeaponry;
 import net.tier1234.elemental_weaponry.init.ModKeybinds;
 import net.tier1234.elemental_weaponry.init.ModNetwork;
 import net.tier1234.elemental_weaponry.item.custom.FireArmorItem;
+import net.tier1234.elemental_weaponry.network.packet.ActivatePowerPacket;
 import net.tier1234.elemental_weaponry.network.packet.ToggleLavaWalkPacket;
 
 @EventBusSubscriber(modid = ElementalWeaponry.MOD_ID, value = Dist.CLIENT)
@@ -25,6 +26,21 @@ public class KeybindHandler {
             } else {
                 mc.player.displayClientMessage(
                         Component.translatable("message.elementalweaponry.no_elemental_fullset"), true);
+            }
+        }
+        while (ModKeybinds.SPECIAL_POWER_1.consumeClick()) {
+            if (FireArmorItem.isFullSetEquipped(mc.player)) {
+                ModNetwork.sendToServer(new ActivatePowerPacket(0));
+            }
+        }
+        while (ModKeybinds.SPECIAL_POWER_2.consumeClick()) {
+            if (FireArmorItem.isFullSetEquipped(mc.player)) {
+                ModNetwork.sendToServer(new ActivatePowerPacket(1));
+            }
+        }
+        while (ModKeybinds.SPECIAL_POWER_3.consumeClick()) {
+            if (FireArmorItem.isFullSetEquipped(mc.player)) {
+                ModNetwork.sendToServer(new ActivatePowerPacket(2));
             }
         }
 

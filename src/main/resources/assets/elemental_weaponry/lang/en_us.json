@@ -10,9 +10,12 @@
   "message.elementalweaponry.special_ability_on": "Special Ability ON",
   "message.elementalweaponry.special_ability_off": "Special Ability OFF",
 
+  "message.elementalweaponry.no_elemental_fullset": " A full elemental armor set is required",
 
-
-  "effect.elementa_lweaponry.fire_master": "Fire Master",
+  "effect.elemental_weaponry.fire_master": "Fire Master",
   "key.elemental_weaponry.special_ability": "Special Ability",
+  "key.elemental_weaponry.special_power_1": "Special Power 1",
+  "key.elemental_weaponry.special_power_2": "Special Power 2",
+  "key.elemental_weaponry.special_power_3": "Special Power 3",
   "key.categories.elemental_weaponry": "Elemental Weaponry"
 }

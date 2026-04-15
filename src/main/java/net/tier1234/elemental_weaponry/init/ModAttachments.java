@@ -7,6 +7,7 @@ import net.neoforged.neoforge.registries.DeferredRegister;
 import net.neoforged.neoforge.registries.NeoForgeRegistries;
 import net.tier1234.elemental_weaponry.ElementalWeaponry;
 import net.tier1234.elemental_weaponry.effect.data.FireMasterData;
+import net.tier1234.elemental_weaponry.powers.core.PowerCooldownData;
 
 import java.util.function.Supplier;
 
@@ -18,6 +19,11 @@ public class ModAttachments {
     public static final Supplier<AttachmentType<FireMasterData>> FIRE_MASTER_DATA =
             ATTACHMENT_TYPES.register("fire_master_data", () ->
                     AttachmentType.serializable(FireMasterData::new).build()
+            );
+
+    public static final Supplier<AttachmentType<PowerCooldownData>> POWER_COOLDOWN_DATA =
+            ATTACHMENT_TYPES.register("power_cooldown_data", () ->
+                    AttachmentType.serializable(PowerCooldownData::new).build()
             );
 
     /** Convenience getter — never returns null (NeoForge creates it on first access). */
