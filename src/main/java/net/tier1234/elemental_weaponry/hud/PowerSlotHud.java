@@ -11,7 +11,7 @@ import net.neoforged.neoforge.client.event.RegisterGuiLayersEvent;
 import net.tier1234.elemental_weaponry.ElementalWeaponry;
 import net.tier1234.elemental_weaponry.init.ModKeybinds;
 import net.tier1234.elemental_weaponry.item.custom.FireArmorItem;
-import net.tier1234.elemental_weaponry.powers.FirePowerRegistry;
+import net.tier1234.elemental_weaponry.powers.PowersRegistry;
 import net.tier1234.elemental_weaponry.powers.core.ElementalPower;
 
 import java.util.List;
@@ -53,7 +53,7 @@ public class PowerSlotHud {
         int startX = hotbarX + hotbarWidth + HOTBAR_MARGIN;
         int startY = hotbarY;
 
-        List<ElementalPower> powers = FirePowerRegistry.getPowers();
+        List<ElementalPower> powers = PowersRegistry.getPowers();
 
         for (int i = 0; i < 3; i++) {
             int slotX = startX + i * (SLOT_SIZE + SLOT_GAP);

@@ -5,7 +5,7 @@ import net.tier1234.elemental_weaponry.powers.core.ElementalPower;
 import java.util.Collections;
 import java.util.List;
 
-public class FirePowerRegistry {
+public class PowersRegistry {
 
     private static List<ElementalPower> powers = Collections.emptyList();
 
