@@ -6,17 +6,13 @@ import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.tier1234.elemental_weaponry.powers.core.ElementalPower;
 
 public class FireIgnitedPower extends ElementalPower {
     @Override
     public ItemStack getIcon() {
-        return null;
-    }
-
-    @Override
-    public ResourceLocation getIconLocation() {
-        return null;
+        return new ItemStack(Items.FLINT_AND_STEEL);
     }
 
     @Override

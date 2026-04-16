@@ -15,7 +15,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.tier1234.elemental_weaponry.init.*;
-import net.tier1234.elemental_weaponry.powers.FirePowerRegistry;
+import net.tier1234.elemental_weaponry.powers.PowersRegistry;
 import net.tier1234.elemental_weaponry.powers.fire.FireBlastPower;
 import net.tier1234.elemental_weaponry.powers.fire.FireIgnitedPower;
 import net.tier1234.elemental_weaponry.powers.fire.FireRescuePower;
@@ -48,11 +48,11 @@ public class ElementalWeaponry {
     }
 
     private void clientSetup(FMLClientSetupEvent event) {
-       /* FirePowerRegistry.register(
+        PowersRegistry.register(
                 new FireIgnitedPower(),
                 new FireBlastPower(),
                 new FireRescuePower()
-        );*/
+        );
     }
 
     private void commonSetup(final FMLCommonSetupEvent event) {

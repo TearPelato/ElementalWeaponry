@@ -1,7 +1,6 @@
 package net.tier1234.elemental_weaponry.powers.fire;
 
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -13,9 +12,7 @@ public class FireBlastPower extends ElementalPower {
 
     @Override
     public ItemStack getIcon()  {
-        return null;
-        //TODO fix
-        //        return new ItemStack(Items.FIRE_CHARGE);
+        return new ItemStack(Items.FIRE_CHARGE);
     }
     @Override
     public String  getName() {
@@ -24,11 +21,6 @@ public class FireBlastPower extends ElementalPower {
     @Override
     public int getCooldownTicks(){
         return 20 * 60;
-    }
-
-    @Override
-    public ResourceLocation getIconLocation() {
-        return null;
     }
 
     @Override

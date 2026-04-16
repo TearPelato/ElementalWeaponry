@@ -24,14 +24,7 @@ public class FireRescuePower extends ElementalPower {
 
     @Override
     public ItemStack getIcon() {
-        return null;
-//        TODO fixd
-//        return new ItemStack(Items.GOLDEN_AXE);
-    }
-
-    @Override
-    public ResourceLocation getIconLocation() {
-        return null;
+        return new ItemStack(Items.GOLDEN_AXE);
     }
 
     @Override
