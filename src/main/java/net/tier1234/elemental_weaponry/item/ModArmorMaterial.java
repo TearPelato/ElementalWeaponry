@@ -1,4 +1,4 @@
-package net.tier1234.elemental_weaponry.init;
+package net.tier1234.elemental_weaponry.item;
 
 import net.minecraft.core.Holder;
 import net.minecraft.core.registries.Registries;

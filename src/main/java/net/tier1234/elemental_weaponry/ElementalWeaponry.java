@@ -15,6 +15,7 @@ import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.tier1234.elemental_weaponry.init.*;
+import net.tier1234.elemental_weaponry.item.ModArmorMaterial;
 import net.tier1234.elemental_weaponry.powers.PowersRegistry;
 import net.tier1234.elemental_weaponry.powers.fire.FireBlastPower;
 import net.tier1234.elemental_weaponry.powers.fire.FireIgnitedPower;

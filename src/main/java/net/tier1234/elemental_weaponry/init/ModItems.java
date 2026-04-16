@@ -6,6 +6,7 @@ import net.neoforged.bus.api.IEventBus;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 import net.tier1234.elemental_weaponry.ElementalWeaponry;
+import net.tier1234.elemental_weaponry.item.ModArmorMaterial;
 import net.tier1234.elemental_weaponry.item.custom.FireArmorItem;
 
 public class ModItems {
