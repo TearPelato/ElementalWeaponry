@@ -7,7 +7,10 @@ import net.minecraft.world.item.ItemStack;
 public abstract class ElementalPower {
 
     public abstract ItemStack getIcon();
-    public abstract ResourceLocation getIconLocation();
+
+    public ResourceLocation getIconLocation() {
+        return null;
+    }
 
     public abstract String getName();
 
