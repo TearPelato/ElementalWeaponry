@@ -89,7 +89,7 @@ public class PowerSlotHud {
         int labelX = x + SLOT_SIZE - labelW - 1;
         int labelY = y + SLOT_SIZE - LABEL_HEIGHT;
 
-        graphics.fill(labelX, labelY, labelX + labelW, labelY + LABEL_HEIGHT, 0xBB111111);
+        //graphics.fill(labelX, labelY, labelX + labelW, labelY + LABEL_HEIGHT, 0xBB111111);
         graphics.drawString(mc.font, keyLabel,
                 labelX + 2, labelY + 1,
                 0xFFCCCCCC, false);
