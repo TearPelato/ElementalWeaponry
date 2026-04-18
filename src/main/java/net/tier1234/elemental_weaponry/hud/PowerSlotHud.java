@@ -1,5 +1,6 @@
 package net.tier1234.elemental_weaponry.hud;
 
+import com.mojang.blaze3d.systems.RenderSystem;
 import net.minecraft.client.DeltaTracker;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
@@ -20,12 +21,16 @@ import java.util.List;
 public class PowerSlotHud {
 
     private static final ResourceLocation SLOT_TEXTURE =
-            ResourceLocation.fromNamespaceAndPath(ElementalWeaponry.MOD_ID, "textures/gui/power_slot.png");
+            ResourceLocation.fromNamespaceAndPath(ElementalWeaponry.MOD_ID, "textures/gui/hud/powers_hud.png");
 
-    private static final int SLOT_SIZE      = 20;   // pixels per slot
-    private static final int SLOT_GAP       = 2;    // gap between slots
-    private static final int HOTBAR_MARGIN  = 4;    // gap between hotbar and first power slot
-    private static final int LABEL_HEIGHT   = 8;    // height of the key label text area
+    private static final int SLOT_W = 20;
+    private static final int SLOT_H = 22;
+    private static final int TEX_W  = 66;
+    private static final int TEX_H  = 34;
+    private static final int SLOT_SIZE  = 22;
+    private static final int SLOT_GAP   = 0;
+    private static final int HOTBAR_MARGIN = 4;
+    private static final int LABEL_HEIGHT  = 8;
 
     @SubscribeEvent
     public static void onRegisterGuiLayers(RegisterGuiLayersEvent event) {
@@ -44,23 +49,19 @@ public class PowerSlotHud {
         int screenW = mc.getWindow().getGuiScaledWidth();
         int screenH = mc.getWindow().getGuiScaledHeight();
 
-        int hotbarWidth  = 182;
-        int hotbarX      = (screenW - hotbarWidth) / 2;
-        int hotbarY      = screenH - 22;
-
-        int groupWidth = 3 * SLOT_SIZE + 2 * SLOT_GAP;
+        int hotbarWidth = 182;
+        int hotbarX     = (screenW - hotbarWidth) / 2;
+        int hotbarY     = screenH - 22;
 
         int startX = hotbarX + hotbarWidth + HOTBAR_MARGIN;
-        int startY = hotbarY;
+        int startY = hotbarY + (22 - SLOT_H) / 2;
 
         List<ElementalPower> powers = PowersRegistry.getPowers();
 
         for (int i = 0; i < 3; i++) {
-            int slotX = startX + i * (SLOT_SIZE + SLOT_GAP);
-            int slotY = startY;
-
+            int slotX = startX + i * (SLOT_W + SLOT_GAP);
             ElementalPower power = (i < powers.size()) ? powers.get(i) : null;
-            renderSlot(graphics, slotX, slotY, power, i);
+            renderSlot(graphics, slotX, startY, power, i);
         }
     }
 
@@ -68,31 +69,38 @@ public class PowerSlotHud {
                                    ElementalPower power, int index) {
         Minecraft mc = Minecraft.getInstance();
 
-        graphics.fill(x, y, x + SLOT_SIZE, y + SLOT_SIZE, 0xCC1A0D00);
-        graphics.renderOutline(x, y, SLOT_SIZE, SLOT_SIZE, 0xFFC84A00);
+        RenderSystem.setShaderColor(1f, 1f, 1f, 1f);
+        RenderSystem.enableBlend();
+        RenderSystem.defaultBlendFunc();
+
+        graphics.blit(
+                SLOT_TEXTURE,
+                x, y,
+                SLOT_W, SLOT_H,
+                (float)(index * SLOT_W), 0f,
+                SLOT_W, SLOT_H,
+                TEX_W, TEX_H
+        );
 
         if (power != null) {
-            int iconSize = 16;
-            int iconX = x + (SLOT_SIZE - iconSize) / 2;
-            int iconY = y + 1;
+            int iconX = x + 3;
+            int iconY = y + 4;
             graphics.renderItem(power.getIcon(), iconX, iconY);
 
             float cooldownFraction = power.getCooldownFraction(mc.player);
             if (cooldownFraction > 0f) {
-                int overlayHeight = (int) (SLOT_SIZE * cooldownFraction);
-                graphics.fill(x + 1, y + 1, x + SLOT_SIZE - 1, y + 1 + overlayHeight, 0x88000000);
+                int overlayH = (int) ((SLOT_H - 4) * cooldownFraction);
+                graphics.fill(x + 3, y + 4,
+                        x + SLOT_W - 3, y + 4 + overlayH,
+                        0xAA000000);
             }
         }
 
         String keyLabel = getKeyLabel(index);
-        int labelW = mc.font.width(keyLabel) + 4;
-        int labelX = x + SLOT_SIZE - labelW - 1;
-        int labelY = y + SLOT_SIZE - LABEL_HEIGHT;
+        int labelX = x + SLOT_W - mc.font.width(keyLabel) - 2;
+        int labelY = y + SLOT_H - 7;
 
-        //graphics.fill(labelX, labelY, labelX + labelW, labelY + LABEL_HEIGHT, 0xBB111111);
-        graphics.drawString(mc.font, keyLabel,
-                labelX + 2, labelY + 1,
-                0xFFCCCCCC, false);
+        graphics.drawString(mc.font, keyLabel, labelX, labelY, 0xFFCCCCCC, true);
     }
 
     private static String getKeyLabel(int index) {
